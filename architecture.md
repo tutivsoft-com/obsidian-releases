@@ -4,12 +4,10 @@ Repository: [tutivsoft-com/obsidian-releases](https://github.com/tutivsoft-com/o
 
 Community plugins list, theme list, and releases of Obsidian.
 
-This is a source inventory observed on 2026-10-16; it does not establish deployment or runtime readiness.
+The JSON files are data snapshots. Desktop release metadata describes downloadable software. This checkout contains no Obsidian application source or user interface.
 
-Project descriptors:
+- [start.sh](start.sh) prints guidance and exits.
+- [package.json](package.json) defines a Prettier command that rewrites community JSON files.
+- [catalog.test.cjs](catalog.test.cjs) reads local files without modifying them.
 
-- No application build descriptor is tracked; this repository stores supporting material.
-
-Entry points:
-
-- Refer to the repository README and existing scripts for component-specific operation.
+The repository version in [VERSION](VERSION) and [the manifest](rahul_manifest.yaml) is independent of the desktop versions in [desktop-releases.json](desktop-releases.json).

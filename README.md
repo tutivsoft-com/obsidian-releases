@@ -1,14 +1,14 @@
 ## About this repo
 
-This repo is used for hosting public releases of Obsidian, as well as our community plugins & themes directories.
+This fork contains a snapshot of the [upstream Obsidian release repository](https://github.com/obsidianmd/obsidian-releases). Use upstream for official releases and community submissions. The instructions below describe the upstream process.
 
 Obsidian is not open source software and this repo _DOES NOT_ contain the source code of Obsidian. However, if you wish to contribute to Obsidian, you can easily do so with our extensive plugin system. A plugin guide can be found here: https://docs.obsidian.md
 
-This repo does not accept issues, if you have questions or issues with plugins, please go to their own repo to file them. If you have questions or issues about core Obsidian itself, please post them to our community: https://obsidian.md/community
+Report plugin issues in the individual plugin repository. If you have questions or issues about core Obsidian itself, please post them to our community: https://obsidian.md/community
 
 ## Submit your plugin or theme
 
-When opening a pull request, please switch to preview mode and select the option to go through our submission checklist. Submit your entry by following the convention in the JSON file and we will review your submission.
+When opening a pull request, please switch to preview mode and select the option to go through our submission checklist. Submit your entry by following the convention in the JSON file for upstream review.
 
 Thanks for submitting your creations!
 
@@ -20,7 +20,7 @@ All submissions must conform with our [developer policies](https://docs.obsidian
 
 ## Community Theme
 
-To add your theme to our theme store, make a pull request to the `community-css-theme.json` file. Please add your theme to the end of the list.
+To add your theme to our theme store, make a pull request to [community-css-themes.json](community-css-themes.json). Please add your theme to the end of the list.
 
 - `name`: a unique name for your theme. Must not collide with other themes.
 - `author`: the author's name for display.
@@ -37,7 +37,7 @@ To get your theme compatible with Obsidian Publish, you can use `applyCss` and `
 
 ### Community Plugins format
 
-To add your plugin to the list, make a pull request to the `community-plugins.json` file. Please add your plugin to the end of the list.
+To add your plugin to the list, make a pull request to [community-plugins.json](community-plugins.json). Please add your plugin to the end of the list.
 
 - `id`: A unique ID for your plugin. Make sure this is the same one you have in your `manifest.json`.
 - `name`: The name of your plugin.
@@ -49,7 +49,7 @@ To add your plugin to the list, make a pull request to the `community-plugins.js
 
 - Obsidian will read the list of plugins in `community-plugins.json`.
 - The `name`, `author` and `description` fields are used for searching.
-- When the user opens the detail page of your plugin, Obsidian will pull the `manifest.json` and `README.md` from your GitHub repo).
+- When the user opens the detail page of your plugin, Obsidian will pull the `manifest.json` and `README.md` from your GitHub repo.
 - The `manifest.json` in your repo will only be used to figure out the latest version. Actual files are fetched from your GitHub releases.
 - If your `manifest.json` requires a version of Obsidian that's higher than the running app, your `versions.json` will be consulted to find the latest version of your plugin that is compatible.
 - When the user chooses to install your plugin, Obsidian will look for your GitHub releases tagged identically to the version inside `manifest.json`.
@@ -69,5 +69,5 @@ Current source version: **0.0.1** (2026-10-16).
 
 [Architecture](architecture.md) · [AI provenance](ai_model.md) · [History](HISTORY.md) · [Contributors](CONTRIBUTORS.md) · [Manifest](rahul_manifest.yaml).
 
-This maintenance update synchronizes source version metadata and excludes generated junk. Build, runtime, store and deployment verification are separate.
+Run `node --test catalog.test.cjs` from the repository root with Node.js 22 or later. The [offline checks](catalog.test.cjs) require no installation. See the [catalog review](catalog-review.md) for results and limits.
 <!-- PORTFOLIO-METADATA:END -->
